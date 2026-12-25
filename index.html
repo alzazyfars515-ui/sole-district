@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sole District</title>
+
+    <link rel="stylesheet" href="./index.css">
+    <script src="./index.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a class="brand" href="#">Sole District.</a>
+
+        <nav>
+            <a href="#shop">Shop</a>
+
+            <button id="wishlistBtn">
+                Saved (<span id="savedCount">0</span>)
+            </button>
+
+            <button id="cartBtn">
+                Bag (<span id="cartCount">0</span>)
+            </button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    THE EVERYDAY COLLECTION
+                </p>
+
+                <h1>Find your<br>next step.</h1>
+
+                <p>Discover your next favorite sneakers.</p>
+
+                <a class="primary" href="#shop">
+                    Explore Sneakers
+                </a>
+
+            </div>
+
+            <div class="hero-photo"
+                 role="img"
+                 aria-label="White and navy sneakers">
+            </div>
+
+        </section>
+
+        <div class="benefits">
+            Free delivery from EGP 2,500 |
+            Use SOLE10 for 10% off
+        </div>
+
+        <section id="shop" class="shop">
+
+            <div class="shop-heading">
+
+                <h2>Everyday Essentials</h2>
+
+                <p id="productCount"></p>
+
+            </div>
+
+            <div class="filters">
+
+                <div id="categories">
+
+                    <button data-category="All"
+                            class="filter active">
+                        All
+                    </button>
+
+                    <button data-category="Lifestyle"
+                            class="filter">
+                        Lifestyle
+                    </button>
+
+                    <button data-category="Running"
+                            class="filter">
+                        Running
+                    </button>
+
+                    <button data-category="Trail"
+                            class="filter">
+                        Trail
+                    </button>
+
+                </div>
+
+                <div class="search-sort">
+
+                    <input id="search"
+                           type="search"
+                           aria-label="Search products"
+                           placeholder="Search sneakers...">
+
+                    <select id="sort" aria-label="Sort products">
+
+                        <option value="featured">
+                            Featured
+                        </option>
+
+                        <option value="low">
+                            Price: Low to High
+                        </option>
+
+                        <option value="high">
+                            Price: High to Low
+                        </option>
+
+                        <option value="name">
+                            Name: A to Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+
+            <div id="emptyProducts" class="empty" hidden>
+
+                <h3>No products found</h3>
+
+                <button id="resetBtn">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Sole District | HTML, CSS & JavaScript
+    </footer>
+
+    <!-- Shopping Cart -->
+
+    <dialog id="cartDialog" class="cart-dialog">
+
+        <div class="dialog-heading">
+
+            <h2>Your Shopping Bag</h2>
+
+            <button id="closeCart">×</button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-summary">
+
+            <form id="couponForm">
+
+                <input id="couponInput"
+                       aria-label="Discount code"
+                       placeholder="Discount code">
+
+                <button type="submit">Apply</button>
+
+            </form>
+
+            <p id="couponMessage"></p>
+
+            <div class="total-line">
+                <span>Subtotal</span>
+                <strong id="subtotal"></strong>
+            </div>
+
+            <div class="total-line">
+                <span>Discount</span>
+                <strong id="discount"></strong>
+            </div>
+
+            <div class="total-line">
+                <span>Delivery</span>
+                <strong id="delivery"></strong>
+            </div>
+
+            <div class="total-line grand-total">
+                <span>Total</span>
+                <strong id="total"></strong>
+            </div>
+
+            <button id="checkoutBtn" class="primary wide">
+                Checkout
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- Simulated Checkout -->
+
+    <dialog id="checkoutDialog">
+
+        <h2 id="checkoutTitle">
+            Order Summary
+        </h2>
+
+        <p id="checkoutMessage">
+            This is a demo store. No real payment is required.
+        </p>
+
+        <h3 id="checkoutTotal"></h3>
+
+        <button id="placeOrder" class="primary">
+            Place Demo Order
+        </button>
+
+        <button id="closeCheckout">
+            Close
+        </button>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+</body>
+</html>
